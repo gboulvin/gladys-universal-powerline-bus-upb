@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#12263f"/>
+  <rect y="400" width="800" height="134" fill="#0c1b2e"/>
+  <!-- the bus: a power line with taps to a plug, a bulb and a switch -->
+  <path d="M0 330 H800" stroke="#f5b83d" stroke-width="10"/>
+  <path d="M120 330 V260 M400 330 V250 M680 330 V260" stroke="#f5b83d" stroke-width="6"/>
+  <g fill="none" stroke="#7fd1ff" stroke-width="5" stroke-linecap="round">
+    <path d="M60 300 q12 -20 24 0 t24 0 t24 0"/>
+    <path d="M300 310 q12 -20 24 0 t24 0 t24 0 t24 0 t24 0"/>
+    <path d="M560 300 q12 -20 24 0 t24 0 t24 0"/>
+  </g>
+  <circle cx="120" cy="225" r="32" fill="#f5b83d"/>
+  <rect x="106" y="256" width="28" height="12" rx="3" fill="#cfd6df"/>
+  <rect x="368" y="190" width="64" height="64" rx="10" fill="#e8eef5"/>
+  <rect x="392" y="204" width="16" height="36" rx="4" fill="#12263f"/>
+  <rect x="652" y="206" width="56" height="54" rx="8" fill="#e8eef5"/>
+  <circle cx="672" cy="233" r="6" fill="#12263f"/><circle cx="688" cy="233" r="6" fill="#12263f"/>
+  <text x="400" y="100" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">Universal Powerline Bus</text>
+  <text x="400" y="160" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="46" font-weight="bold" fill="#f5b83d">UPB</text>
+  <text x="400" y="460" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" fill="#cfd6df">Dimmers, switches and scenes</text>
+</svg>
