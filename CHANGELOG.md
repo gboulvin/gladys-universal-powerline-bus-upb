@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Universal Powerline Bus (UPB) integration, created from the Gladys JavaScript template.
+- First version of the Universal Powerline Bus (UPB) integration: network PIM client (local), dimmers, switches and links (scenes) listed in the configuration, state polling and reports.
+- Scene triggers `link_activated` and `link_deactivated`, scene actions `activate_link`, `deactivate_link` and `set_level`, and the `upb_status` dashboard widget.
+- Real descriptions and texts in English, French, German and Spanish, documentation in the four languages, and a drawn cover image.
+
+### Removed
+
+- The demonstration devices, weather driver, widget and scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-universal-powerline-bus-upb/commits/main

@@ -3,177 +3,444 @@
   "type": "device",
   "name": "Universal Powerline Bus (UPB)",
   "description": {
-    "en": "UPB powerline bus: dimmers, switches and scenes via PIM interface",
-    "fr": "Intégration Universal Powerline Bus (UPB) pour Gladys Assistant.",
-    "de": "Universal Powerline Bus (UPB)-Integration für Gladys Assistant.",
-    "es": "Integración de Universal Powerline Bus (UPB) para Gladys Assistant."
+    "en": "UPB powerline bus: dimmers, switches and scenes via a network PIM",
+    "fr": "Bus courant porteur UPB : variateurs, interrupteurs et scènes via un PIM réseau",
+    "de": "UPB-Powerline-Bus: Dimmer, Schalter und Szenen über ein Netzwerk-PIM",
+    "es": "Bus UPB por línea eléctrica: reguladores, interruptores y escenas vía PIM de red"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-universal-powerline-bus-upb:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-universal-powerline-bus-upb/main/cover.png",
   "categories": ["protocols", "lighting"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Connect a network PIM (UPB interface reachable over TCP), then list your devices, one per line: dimmer:12:Living room, switch:13:Garden plug, link:5:Evening scene.",
+        "fr": "Connectez un PIM réseau (interface UPB joignable en TCP), puis listez vos appareils, un par ligne : dimmer:12:Salon, switch:13:Prise jardin, link:5:Soirée.",
+        "de": "Verbinden Sie ein Netzwerk-PIM (UPB-Schnittstelle über TCP) und listen Sie Ihre Geräte, eines pro Zeile: dimmer:12:Wohnzimmer, switch:13:Gartensteckdose, link:5:Abend.",
+        "es": "Conecte un PIM de red (interfaz UPB accesible por TCP) y liste sus dispositivos, uno por línea: dimmer:12:Salón, switch:13:Enchufe jardín, link:5:Noche."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/upb/",
+          "label": {
+            "en": "Home Assistant UPB documentation",
+            "fr": "Documentation UPB de Home Assistant",
+            "de": "Home-Assistant-UPB-Dokumentation",
+            "es": "Documentación UPB de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "pim_host",
+      "type": "string",
+      "label": {
+        "en": "PIM address",
+        "fr": "Adresse du PIM",
+        "de": "PIM-Adresse",
+        "es": "Dirección del PIM"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "IP address or host name of the network PIM.",
+        "fr": "Adresse IP ou nom d'hôte du PIM réseau.",
+        "de": "IP-Adresse oder Hostname des Netzwerk-PIM.",
+        "es": "Dirección IP o nombre de host del PIM de red."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "pim_port",
+      "type": "number",
+      "label": {
+        "en": "PIM port",
+        "fr": "Port du PIM",
+        "de": "PIM-Port",
+        "es": "Puerto del PIM"
+      },
+      "description": {
+        "en": "TCP port of the PIM (2101 on most).",
+        "fr": "Port TCP du PIM (2101 le plus souvent).",
+        "de": "TCP-Port des PIM (meist 2101).",
+        "es": "Puerto TCP del PIM (2101 en la mayoría)."
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": 2101,
+      "min": 1,
+      "max": 65535
     },
     {
-      "key": "longitude",
+      "key": "network_id",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "UPB network id",
+        "fr": "Identifiant du réseau UPB",
+        "de": "UPB-Netzwerk-ID",
+        "es": "Id de la red UPB"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "Network id set with UPStart (1-255).",
+        "fr": "Identifiant de réseau réglé avec UPStart (1-255).",
+        "de": "Mit UPStart gesetzte Netzwerk-ID (1-255).",
+        "es": "Id de red configurado con UPStart (1-255)."
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "default": 1,
+      "min": 1,
+      "max": 255
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "devices",
+      "type": "string",
+      "label": {
+        "en": "Devices",
+        "fr": "Appareils",
+        "de": "Geräte",
+        "es": "Dispositivos"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "One per line (or separated by ;): dimmer, switch or link, the UPB id (1-250) and a name.",
+        "fr": "Un par ligne (ou séparés par ;) : dimmer, switch ou link, l'id UPB (1-250) et un nom.",
+        "de": "Eines pro Zeile (oder mit ; getrennt): dimmer, switch oder link, UPB-ID (1-250) und Name.",
+        "es": "Uno por línea (o separados por ;): dimmer, switch o link, el id UPB (1-250) y un nombre."
+      },
+      "placeholder": {
+        "en": "dimmer:12:Living room; link:5:Evening",
+        "fr": "dimmer:12:Salon; link:5:Soirée",
+        "de": "dimmer:12:Wohnzimmer; link:5:Abend",
+        "es": "dimmer:12:Salón; link:5:Noche"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": ""
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the PIM connection",
+        "fr": "Tester la connexion au PIM",
+        "de": "PIM-Verbindung testen",
+        "es": "Probar la conexión al PIM"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "link_activated",
+      "label": {
+        "en": "UPB link activated",
+        "fr": "Lien UPB activé",
+        "de": "UPB-Link aktiviert",
+        "es": "Enlace UPB activado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A link (scene) was activated on the bus, e.g. by a wall switch.",
+        "fr": "Un lien (scène) a été activé sur le bus, par un interrupteur mural par exemple.",
+        "de": "Ein Link (Szene) wurde auf dem Bus aktiviert, z. B. durch einen Wandschalter.",
+        "es": "Se activó un enlace (escena) en el bus, p. ej. con un interruptor de pared."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "link",
+          "type": "number",
+          "label": {
+            "en": "Link id",
+            "fr": "Id du lien",
+            "de": "Link-ID",
+            "es": "Id del enlace"
+          },
+          "min": 1,
+          "max": 250,
+          "required": false
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "link",
+          "type": "number",
+          "label": {
+            "en": "Link id",
+            "fr": "Id du lien",
+            "de": "Link-ID",
+            "es": "Id del enlace"
+          }
+        },
+        {
+          "key": "network",
+          "type": "number",
+          "label": {
+            "en": "Network id",
+            "fr": "Id du réseau",
+            "de": "Netzwerk-ID",
+            "es": "Id de la red"
+          }
+        },
+        {
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Link name",
+            "fr": "Nom du lien",
+            "de": "Link-Name",
+            "es": "Nombre del enlace"
+          }
+        }
+      ]
+    },
+    {
+      "key": "link_deactivated",
+      "label": {
+        "en": "UPB link deactivated",
+        "fr": "Lien UPB désactivé",
+        "de": "UPB-Link deaktiviert",
+        "es": "Enlace UPB desactivado"
+      },
+      "description": {
+        "en": "A link (scene) was deactivated on the bus.",
+        "fr": "Un lien (scène) a été désactivé sur le bus.",
+        "de": "Ein Link (Szene) wurde auf dem Bus deaktiviert.",
+        "es": "Se desactivó un enlace (escena) en el bus."
+      },
+      "fields": [
+        {
+          "key": "link",
+          "type": "number",
+          "label": {
+            "en": "Link id",
+            "fr": "Id du lien",
+            "de": "Link-ID",
+            "es": "Id del enlace"
+          },
+          "min": 1,
+          "max": 250,
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "link",
+          "type": "number",
+          "label": {
+            "en": "Link id",
+            "fr": "Id du lien",
+            "de": "Link-ID",
+            "es": "Id del enlace"
+          }
+        },
+        {
+          "key": "network",
+          "type": "number",
+          "label": {
+            "en": "Network id",
+            "fr": "Id du réseau",
+            "de": "Netzwerk-ID",
+            "es": "Id de la red"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Link name",
+            "fr": "Nom du lien",
+            "de": "Link-Name",
+            "es": "Nombre del enlace"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "activate_link",
+      "label": {
+        "en": "Activate a UPB link",
+        "fr": "Activer un lien UPB",
+        "de": "UPB-Link aktivieren",
+        "es": "Activar un enlace UPB"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Activate a link (scene) on the UPB network.",
+        "fr": "Active un lien (scène) sur le réseau UPB.",
+        "de": "Aktiviert einen Link (Szene) im UPB-Netzwerk.",
+        "es": "Activa un enlace (escena) en la red UPB."
+      },
+      "timeout_seconds": 10,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "key": "link",
+          "type": "number",
+          "label": {
+            "en": "Link id",
+            "fr": "Id du lien",
+            "de": "Link-ID",
+            "es": "Id del enlace"
+          },
+          "min": 1,
+          "max": 250,
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "sent",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "deactivate_link",
+      "label": {
+        "en": "Deactivate a UPB link",
+        "fr": "Désactiver un lien UPB",
+        "de": "UPB-Link deaktivieren",
+        "es": "Desactivar un enlace UPB"
+      },
+      "description": {
+        "en": "Deactivate a link (scene) on the UPB network.",
+        "fr": "Désactive un lien (scène) sur le réseau UPB.",
+        "de": "Deaktiviert einen Link (Szene) im UPB-Netzwerk.",
+        "es": "Desactiva un enlace (escena) en la red UPB."
+      },
+      "timeout_seconds": 10,
+      "fields": [
+        {
+          "key": "link",
+          "type": "number",
+          "label": {
+            "en": "Link id",
+            "fr": "Id du lien",
+            "de": "Link-ID",
+            "es": "Id del enlace"
+          },
+          "min": 1,
+          "max": 250,
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_level",
+      "label": {
+        "en": "Set a UPB level",
+        "fr": "Régler un niveau UPB",
+        "de": "UPB-Stufe einstellen",
+        "es": "Ajustar un nivel UPB"
+      },
+      "description": {
+        "en": "Set a dimmer or switch to a level, with an optional fade time.",
+        "fr": "Règle un variateur ou interrupteur à un niveau, avec une durée de fondu facultative.",
+        "de": "Stellt einen Dimmer oder Schalter auf eine Stufe, optional mit Überblendzeit.",
+        "es": "Ajusta un regulador o interruptor a un nivel, con tiempo de fundido opcional."
+      },
+      "timeout_seconds": 10,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": true
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Level (%)",
+            "fr": "Niveau (%)",
+            "de": "Stufe (%)",
+            "es": "Nivel (%)"
+          },
+          "min": 0,
+          "max": 100,
+          "required": true
+        },
+        {
+          "key": "fade",
+          "type": "number",
+          "label": {
+            "en": "Fade time (s)",
+            "fr": "Durée du fondu (s)",
+            "de": "Überblendzeit (s)",
+            "es": "Tiempo de fundido (s)"
+          },
+          "min": 0,
+          "max": 3600,
+          "required": false
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "upb_status",
+      "label": {
+        "en": "UPB bus",
+        "fr": "Bus UPB",
+        "de": "UPB-Bus",
+        "es": "Bus UPB"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "PIM connection, dimmer levels and buttons to activate your links.",
+        "fr": "Connexion au PIM, niveaux des variateurs et boutons pour activer vos liens.",
+        "de": "PIM-Verbindung, Dimmerstufen und Tasten zum Aktivieren Ihrer Links.",
+        "es": "Conexión al PIM, niveles de reguladores y botones para activar sus enlaces."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 10
     }
   ]
 }
