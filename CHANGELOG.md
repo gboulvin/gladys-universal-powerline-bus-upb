@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - First version of the Universal Powerline Bus (UPB) integration: network PIM client (local), dimmers, switches and links (scenes) listed in the configuration, state polling and reports.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather driver, widget and scene entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-universal-powerline-bus-upb/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-universal-powerline-bus-upb/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-universal-powerline-bus-upb/releases/tag/v1.1.0

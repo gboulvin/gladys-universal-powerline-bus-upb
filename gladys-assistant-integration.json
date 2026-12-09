@@ -8,8 +8,8 @@
     "de": "UPB-Powerline-Bus: Dimmer, Schalter und Szenen über ein Netzwerk-PIM",
     "es": "Bus UPB por línea eléctrica: reguladores, interruptores y escenas vía PIM de red"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-universal-powerline-bus-upb:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-universal-powerline-bus-upb:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-universal-powerline-bus-upb/main/cover.png",
   "categories": ["protocols", "lighting"],
